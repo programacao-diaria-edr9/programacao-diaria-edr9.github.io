@@ -1,6 +1,6 @@
 /* Programação Diária EDR9 — guarda o aplicativo no computador para abrir rápido e sem internet.
    Os dados vêm sempre do servidor; sem conexão, o painel mostra os últimos dados salvos. */
-const VERSAO = 'pd-v1';
+const VERSAO = 'pd-v2';
 const ARQUIVOS = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'logo-azul.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSAO).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

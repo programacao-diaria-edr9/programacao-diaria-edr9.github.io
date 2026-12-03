@@ -17,10 +17,11 @@ PARTE 1 — PLANILHA E SERVIDOR (uma vez, uns 10 minutos)
 4. No topo, escolha a função "configurar" e clique em Executar.
    Autorize com a sua conta Google (Avançado > Acessar... se aparecer o aviso).
    Isso cria as abas "Dias" e "Historico".
-5. Engrenagem (Configurações do projeto) > Propriedades do script:
-   • SENHA_EDITOR ...... troque "troque-esta-senha" pela senha de quem PUBLICA.
-   • CODIGO_LEITURA .... (opcional) um código que quem só VISUALIZA vai digitar
-                         uma vez. Deixe vazio para abrir só com o link.
+5. A função "configurar" também cria a aba "Usuarios" e o primeiro acesso:
+     usuário: admin      senha: fagundes2026
+   No primeiro login o painel pede para criar uma senha sua.
+   (Se existirem as propriedades antigas SENHA_EDITOR ou CODIGO_LEITURA em
+   Configurações do projeto > Propriedades do script, pode apagá-las.)
 6. Implantar > Nova implantação > tipo "App da Web":
    • Executar como: Eu
    • Quem pode acessar: Qualquer pessoa
@@ -48,15 +49,28 @@ PARTE 3 — INSTALAR NO PC (cada pessoa, uma vez)
    (ou no ícone de instalar na barra de endereço).
 3. Pronto: "Programação Diária EDR9" aparece no menu Iniciar e na área
    de trabalho, abre em janela própria com o ícone da Fagundes.
-   Atualizações do painel chegam sozinhas.
+------------------------------------------------------------
+USUÁRIOS E PERMISSÕES
+------------------------------------------------------------
+Todo mundo entra com usuário e senha. Perfis:
+  • Administrador ... vê, publica e cadastra usuários
+  • Editor .......... vê e publica (importar planilha / excluir um dia)
+  • Visualizador .... só vê (diretoria, cliente)
+Para cadastrar: clique no seu nome (canto superior direito) >
+"Usuários e permissões" > preencha usuário, nome, perfil e senha inicial >
+Criar usuário. Envie o link + usuário + senha para a pessoa; no 1º acesso
+ela cria a própria senha.
+Para bloquear alguém: Editar > desmarque "Acesso ativo" > Salvar (a pessoa
+sai na hora). Para quem esqueceu a senha: Editar > Redefinir senha.
 
 ------------------------------------------------------------
-ROTINA DIÁRIA (quem publica)
+ROTINA DIÁRIA (editor ou administrador)
 ------------------------------------------------------------
-1. Importar planilha > escolher o Quantitativo_Consolidado_ABC.xlsx.
-2. Conferir a data, preencher "Conferido por" e a senha de editor.
-3. Publicar no painel. Todos passam a ver o dia, e o histórico entra na
-   planilha Google:
+1. Entrar no painel > Importar planilha > escolher o
+   Quantitativo_Consolidado_ABC.xlsx.
+2. Conferir a data de referência e clicar em "Publicar no painel".
+   O nome de quem publicou entra automaticamente.
+3. Todos passam a ver o dia, e o histórico entra na planilha Google:
    • aba "Dias" ........ um dia por linha (totais do dia)
    • aba "Historico" ... uma linha por frente e turno, pronta para filtrar,
                          usar no Excel ou no Power BI.
@@ -65,10 +79,12 @@ ROTINA DIÁRIA (quem publica)
 ------------------------------------------------------------
 BOM SABER
 ------------------------------------------------------------
-• Quem tem o link (e o código, se você criou) vê o painel; só quem tem a
-  senha de editor publica.
+• Só entra quem tem usuário ativo. O login fica salvo no computador por
+  30 dias; depois pede a senha de novo.
+• 5 senhas erradas seguidas bloqueiam aquele usuário por 10 minutos.
 • Sem internet, o painel instalado mostra os últimos dados já carregados.
-• Se trocar o código do Apps Script, use Implantar > Gerenciar implantações >
-  editar (lápis) > Nova versão, para manter a MESMA URL.
+• Ao atualizar o código do Apps Script, use Implantar > Gerenciar
+  implantações > editar (lápis) > Versão: Nova versão > Implantar, para
+  manter a MESMA URL.
 • Equipamentos não somam entre turnos (maior quantidade de cada tipo entre
   os turnos); pessoas somam.

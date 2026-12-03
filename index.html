@@ -188,6 +188,35 @@ body.pdfmode .pdfh{display:flex}
 @media (max-width:900px){.r2{grid-template-columns:1fr}.hero .slogan,.top .tt,.top .sep{display:none}}
 @media (max-width:560px){.top{padding:10px 14px}.top img{height:22px}.hero{padding:20px 16px 60px}.wrap{padding:0 12px}.fl{grid-template-columns:1fr 1fr}.k4{gap:10px}.kpi .vl{font-size:32px}.kpi .ic{display:none}.btn .bl{display:none}.hx .idc{min-width:180px;max-width:200px}.ft input{min-width:0;flex:1 1 100%}}
 @media print{.top,.hero,.nav,.imp,#hg,#dt,.foot{display:none!important}body{background:#fff}.wrap{margin:0;max-width:none}.pdfh{display:flex!important}.view{margin:0}.card{break-inside:avoid;box-shadow:none}.tbl th,.pill,.ld li i,.mb span i{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 landscape;margin:10mm}}
+/* login e usuários */
+.login{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,#00379e 0%,#002a78 60%,#001c55 100%);display:grid;place-items:center;padding:20px;overflow:auto}
+.lin{width:min(410px,100%)}
+.lbox{background:#fff;border-radius:16px;padding:30px 30px 26px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.lbox img{height:34px;display:block;margin-bottom:24px}
+.lbox h1{font-size:21px;margin:0 0 4px;color:var(--ink)}.lbox .lsub{color:var(--muted);font-size:13px;margin:0 0 6px}
+.fld{display:grid;gap:6px;margin-top:14px}.fld>span{font-weight:600;font-size:13px;color:var(--ink2)}
+.fld input,.fld select{font:500 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--line);padding:0 12px;background:#fff;color:var(--ink);width:100%}
+.fld input:focus{border-color:var(--azul)}
+.lbox .btn.pri,.pwbox .btn.full{width:100%;justify-content:center;min-height:46px;margin-top:20px;font-size:15px}
+.lfoot{color:#c9d7f5;text-align:center;font-size:12px;margin-top:18px;letter-spacing:.02em}
+.lmsg{min-height:20px;margin-top:12px;font-size:13px;color:#b42318;font-weight:600}
+.ubtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px 4px 4px;font:600 13px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:38px}
+.ubtn:hover{border-color:var(--azul-20);background:var(--azul-10)}
+.ubtn .av{width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.ubtn small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;line-height:1.1}
+.ubtn .un{text-align:left;line-height:1.15}
+.umenu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,30,90,.18);min-width:230px;padding:6px;z-index:60}
+.umenu button{display:flex;width:100%;text-align:left;border:0;background:none;font:500 14px Inter,sans-serif;color:var(--ink);padding:10px 12px;border-radius:8px;cursor:pointer;gap:10px;align-items:center}
+.umenu button:hover{background:var(--azul-10)}.umenu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.umenu .dng{color:#b42318}
+.uwrap{position:relative}
+.usrbox{width:min(860px,100%)!important}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--azul-10);color:var(--azul);text-transform:uppercase;letter-spacing:.04em}
+.chip.adm{background:var(--azul);color:#fff}.chip.vis{background:#f1f3f7;color:var(--ink2)}.chip.off{background:#fdecea;color:#b42318}
+.ufrm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 14px;margin-top:6px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fafbfd}
+.ufrm .fld{margin-top:6px}.ufrm .fld input,.ufrm .fld select{min-height:40px;font-size:14px}
+.ufrm .ck2{display:flex;gap:8px;align-items:center;font-weight:600;font-size:13px;color:var(--ink2);margin-top:30px}
+@media (max-width:700px){.ufrm{grid-template-columns:1fr}.ubtn .un{display:none}.ubtn{padding:4px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -203,6 +232,15 @@ body.pdfmode .pdfh{display:flex}
     <button class="btn" id="bPdf" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span class="bl">Gerar PDF</span></button>
     <button class="btn" id="bInst" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="bl">Instalar no PC</span></button>
     <button class="btn pri" id="bImp" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span class="bl">Importar planilha</span></button>
+    <div class="uwrap" id="uwrap" hidden>
+      <button class="ubtn" id="bUser" aria-haspopup="true" aria-expanded="false"><span class="av" id="uAv"></span><span class="un"><span id="uNome"></span><small id="uPerfil"></small></span></button>
+      <div class="umenu" id="uMenu" hidden role="menu">
+        <button id="mUsr" role="menuitem" hidden>Usuários e permissões</button>
+        <button id="mDel" role="menuitem" hidden></button>
+        <button id="mPw" role="menuitem">Trocar minha senha</button>
+        <hr><button id="mSair" role="menuitem" class="dng">Sair</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -221,18 +259,10 @@ body.pdfmode .pdfh{display:flex}
       <button class="btn pri" id="bPick">Escolher arquivo</button><button class="btn" id="bClose">Fechar</button></div>
     <div id="prev" hidden><div class="msg" id="prevTxt"></div>
       <div class="row"><label for="refd" style="font-weight:600;font-size:13px">Data de referência</label><input type="date" id="refd">
-        <label for="por" style="font-weight:600;font-size:13px">Conferido por</label><input type="text" id="por" placeholder="Seu nome" autocomplete="name" style="font:500 14px Inter;min-height:38px;border-radius:8px;border:1px solid var(--line);padding:0 10px;width:180px">
-        <label for="senha" style="font-weight:600;font-size:13px">Senha de editor</label><input type="password" id="senha" autocomplete="current-password" style="font:500 14px Inter;min-height:38px;border-radius:8px;border:1px solid var(--line);padding:0 10px;width:150px">
         <button class="btn pri" id="bPub">Publicar no painel</button><button class="btn" id="bLocal">Só visualizar aqui</button></div></div>
     <div class="msg" id="impMsg" aria-live="polite"></div>
   </div>
 
-  <div class="card" id="acesso" hidden style="max-width:460px;margin:0 auto 16px">
-    <h2><span class="bar"></span>Código de acesso</h2>
-    <p class="sub">Digite o código que você recebeu para ver a Programação Diária.</p>
-    <form id="fAcesso" class="row" style="margin-top:0"><input type="password" id="codigo" aria-label="Código de acesso" style="font:500 15px Inter;min-height:42px;border-radius:8px;border:1px solid var(--line);padding:0 12px;flex:1"><button class="btn pri" type="submit">Entrar</button></form>
-    <div class="msg" id="acMsg"></div>
-  </div>
   <div class="card" id="offline" hidden style="margin-bottom:16px;border-color:#f0cf6a;background:#fff8e6;font-size:13px">Sem conexão com o servidor no momento — mostrando os últimos dados salvos neste computador.</div>
   <div id="content">
     <div class="card nav">
@@ -290,6 +320,52 @@ body.pdfmode .pdfh{display:flex}
     <div class="cks" id="pTs"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn" id="pCancel">Cancelar</button><button class="btn pri" id="pGo">Gerar PDF</button></div>
     <div class="msg" id="pMsg"></div>
+  </div>
+</div>
+
+<div class="login" id="login" hidden>
+  <div class="lin">
+    <form class="lbox" id="fLogin" autocomplete="on">
+      <img src="logo-azul.png" alt="Fagundes">
+      <h1>Programação Diária</h1>
+      <p class="lsub">Projeto EDR9 · Araxá/MG — entre com seu usuário</p>
+      <label class="fld"><span>Usuário</span><input id="lUsr" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label class="fld"><span>Senha</span><input id="lPw" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn pri" type="submit" id="lGo">Entrar</button>
+      <div class="lmsg" id="lMsg" aria-live="polite"></div>
+    </form>
+    <div class="lfoot">Fagundes Construção e Mineração · Juntos temos um mundo para construir.</div>
+  </div>
+</div>
+
+<div class="pdfdlg" id="pwDlg" hidden role="dialog" aria-labelledby="pwT">
+  <form class="pdfbox card pwbox" id="fPw">
+    <h2 id="pwT"><span class="bar"></span>Trocar senha</h2>
+    <p class="sub" id="pwSub">Use pelo menos 6 caracteres.</p>
+    <label class="fld"><span>Senha atual</span><input type="password" id="pwA" autocomplete="current-password" required></label>
+    <label class="fld"><span>Nova senha</span><input type="password" id="pwN" autocomplete="new-password" minlength="6" required></label>
+    <label class="fld"><span>Repita a nova senha</span><input type="password" id="pwC" autocomplete="new-password" minlength="6" required></label>
+    <div class="row" style="justify-content:flex-end"><button class="btn" type="button" id="pwX">Cancelar</button><button class="btn pri" type="submit" id="pwGo">Salvar nova senha</button></div>
+    <div class="msg" id="pwMsg" aria-live="polite"></div>
+  </form>
+</div>
+
+<div class="pdfdlg" id="usrDlg" hidden role="dialog" aria-labelledby="usrT">
+  <div class="pdfbox card usrbox">
+    <h2 id="usrT"><span class="bar"></span>Usuários e permissões</h2>
+    <p class="sub"><b>Administrador</b> vê, publica e gerencia usuários · <b>Editor</b> vê e publica · <b>Visualizador</b> só vê.</p>
+    <div class="tblwrap"><table class="tbl" style="width:100%;border-collapse:separate;border-spacing:0"><thead><tr><th>Usuário</th><th>Nome</th><th>Perfil</th><th>Situação</th><th>Último acesso</th><th></th></tr></thead><tbody id="usrTb"><tr><td colspan="6">Carregando…</td></tr></tbody></table></div>
+    <form class="ufrm" id="fUsr" autocomplete="off">
+      <div style="grid-column:1/-1;font-weight:800;color:var(--azul);font-size:14px" id="uFT">Novo usuário</div>
+      <label class="fld"><span>Usuário (login)</span><input id="uL" placeholder="ex.: joao.silva" autocapitalize="none" spellcheck="false" required></label>
+      <label class="fld"><span>Nome</span><input id="uN" placeholder="Nome que aparece no painel"></label>
+      <label class="fld"><span>Perfil</span><select id="uP"><option value="visualizador">Visualizador — só vê</option><option value="editor">Editor — vê e publica</option><option value="admin">Administrador</option></select></label>
+      <label class="fld"><span id="uSL">Senha inicial</span><input id="uS" type="text" placeholder="mínimo 6 caracteres" autocomplete="off"></label>
+      <label class="ck2"><input type="checkbox" id="uA" checked> Acesso ativo</label>
+      <div class="row" style="margin-top:22px;justify-content:flex-end"><button class="btn" type="button" id="uCl">Limpar</button><button class="btn pri" type="submit" id="uGo">Criar usuário</button></div>
+      <div class="msg" id="uMsg" style="grid-column:1/-1" aria-live="polite"></div>
+    </form>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="usrX">Fechar</button></div>
   </div>
 </div>
 
@@ -433,7 +509,7 @@ async function readFile(f){
   try{msg('Lendo '+f.name+'…');const p=parseWB(XLSX.read(await f.arrayBuffer(),{type:'array'}),f.name);
     S.pending=p;const g=agg(p,p.rows);
     $('#prevTxt').innerHTML=`<b>${esc(f.name)}</b>: ${pl(fronts(p).length,'frente distinta','frentes distintas')} (${nf(g.n)} linhas) · ${nf(g.teq)} equipamentos · ${nf(g.tef)} pessoas · turnos ${esc(turnosOf(p).join(', '))}`;
-    $('#refd').value=S.local?.ref||today();$('#prev').hidden=false;$('#bPub').hidden=!API;try{$('#por').value=localStorage.getItem('pd_por')||''}catch(e){}msg('')
+    $('#refd').value=S.local?.ref||today();$('#prev').hidden=false;$('#bPub').hidden=!API;msg('')
   }catch(e){S.pending=null;$('#prev').hidden=true;msg('Não foi possível ler: '+e.message,true)}
 }
 const imp=$('#imp');
@@ -447,14 +523,13 @@ $('#bClose').onclick=()=>{imp.hidden=true};
 $('#bLocal').onclick=()=>{if(!S.pending)return;S.local={...S.pending,ref:$('#refd').value||today(),importedAt:new Date().toISOString()};imp.hidden=true;render()};
 $('#bPub').onclick=async()=>{
   if(!S.pending||!API)return;const ref=$('#refd').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(ref)){msg('Informe a data de referência.',true);return}
-  const por=$('#por').value.trim(),senha=$('#senha').value;if(!senha){msg('Digite a senha de editor para publicar.',true);$('#senha').focus();return}
   const b=$('#bPub');b.disabled=true;msg(S.days.some(x=>x.ref===ref)?'Substituindo '+fdate(ref)+'…':'Publicando…');
-  const dia={...S.pending,ref,por,importedAt:new Date().toISOString()};
-  try{const r=await api({acao:'publicar',senha,dia});
-    if(!r.ok){msg(r.erro==='senha'?'Senha de editor incorreta.':'Não foi salvo: '+(r.erro||'erro'),true);return}
-    try{localStorage.setItem('pd_por',por)}catch(e){}
+  const dia={...S.pending,ref,por:U?.nome||U?.login||'',importedAt:new Date().toISOString()};
+  try{const r=await api({acao:'publicar',dia});
+    if(!r)return;
+    if(!r.ok){msg('Não foi salvo: '+(r.erro||'erro'),true);return}
     S.days=[dia,...S.days.filter(x=>x.ref!==ref)].sort((x,y)=>y.ref.localeCompare(x.ref));saveCache();
-    S.local=null;S.sel=ref;S.pending=null;$('#senha').value='';$('#prev').hidden=true;imp.hidden=true;msg('');render();toast('Publicado — todos já veem o dia '+fdate(ref));carregar()}
+    S.local=null;S.sel=ref;S.pending=null;$('#prev').hidden=true;imp.hidden=true;msg('');render();toast('Publicado — todos já veem o dia '+fdate(ref));carregar()}
   catch(e){msg('Sem conexão com o servidor. Tente novamente.',true)}
   finally{b.disabled=false}};
 
@@ -570,27 +645,100 @@ addEventListener('appinstalled',()=>{$('#bInst').hidden=true;toast('Aplicativo i
 $('#bInst').onclick=async()=>{if(!instEv)return;instEv.prompt();const c=await instEv.userChoice.catch(()=>null);if(c&&c.outcome==='accepted')$('#bInst').hidden=true;instEv=null};
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-/* ---------- dados no servidor (Google Apps Script + Planilha) ---------- */
+/* ---------- dados no servidor (Google Apps Script + Planilha) com login ---------- */
 const API=(window.PD_CONFIG&&/^https:\/\//.test(window.PD_CONFIG.API_URL||''))?window.PD_CONFIG.API_URL:'';
-const getCode=()=>{try{return localStorage.getItem('pd_codigo')||''}catch(e){return ''}};
-async function api(body){const r=await fetch(API,{method:'POST',body:JSON.stringify({...body,codigo:getCode()})});return r.json()}
-function saveCache(){try{localStorage.setItem('pd_cache',JSON.stringify(S.days.slice(0,30)))}catch(e){}}
-function loadCache(){try{const c=JSON.parse(localStorage.getItem('pd_cache')||'[]');if(Array.isArray(c))return c.filter(valid)}catch(e){}return []}
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let U=null;try{U=JSON.parse(LS.get('pd_user')||'null')}catch(e){}
+const PERF={admin:'Administrador',editor:'Editor',visualizador:'Visualizador'};
+const podePub=()=>!API||(U&&(U.perfil==='admin'||U.perfil==='editor'));
+async function api(body){
+  const r=await (await fetch(API,{method:'POST',body:JSON.stringify({...body,token:LS.get('pd_token')||''})})).json();
+  if(r&&!r.ok&&r.erro==='sessao'){sair(true,'Sua sessão expirou. Entre novamente.');return null}
+  return r}
+function saveCache(){LS.set('pd_cache',JSON.stringify(S.days.slice(0,30)))}
+function loadCache(){try{const c=JSON.parse(LS.get('pd_cache')||'[]');if(Array.isArray(c))return c.filter(valid)}catch(e){}return []}
+function iniciais(n){return String(n||'?').trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'?'}
+function aplicarUsuario(){
+  const on=!!(API&&U);$('#uwrap').hidden=!on;
+  if(on){$('#uAv').textContent=iniciais(U.nome||U.login);$('#uNome').textContent=U.nome||U.login;$('#uPerfil').textContent=PERF[U.perfil]||U.perfil;$('#mUsr').hidden=U.perfil!=='admin'}
+  $('#bImp').hidden=!S.ready||!podePub();if(!podePub())imp.hidden=true}
+function mostrarLogin(m){$('#login').hidden=false;$('#lMsg').textContent=m||'';$('#lPw').value='';setTimeout(()=>($('#lUsr').value?$('#lPw'):$('#lUsr')).focus(),30)}
+function sair(local,m){
+  const t=LS.get('pd_token');if(!local&&t&&API)fetch(API,{method:'POST',body:JSON.stringify({acao:'sair',token:t})}).catch(()=>{});
+  LS.del('pd_token');LS.del('pd_user');LS.del('pd_cache');U=null;S.days=[];S.sel=null;S.local=null;S.pending=null;S.ready=false;
+  $('#uMenu').hidden=true;['#pwDlg','#usrDlg','#pdfDlg'].forEach(x=>$(x).hidden=true);imp.hidden=true;aplicarUsuario();render();mostrarLogin(m)}
+$('#fLogin').addEventListener('submit',async e=>{e.preventDefault();
+  const usuario=$('#lUsr').value.trim().toLowerCase(),senha=$('#lPw').value;if(!usuario||!senha)return;
+  const b=$('#lGo');b.disabled=true;$('#lMsg').textContent='';b.textContent='Entrando…';
+  try{const r=await (await fetch(API,{method:'POST',body:JSON.stringify({acao:'login',usuario,senha})})).json();
+    if(!r.ok){$('#lMsg').textContent=r.erro||'Não foi possível entrar.';$('#lPw').select();return}
+    LS.set('pd_token',r.token);U={login:r.login,nome:r.nome,perfil:r.perfil};LS.set('pd_user',JSON.stringify(U));
+    $('#login').hidden=true;aplicarUsuario();if(r.trocar)abrirSenha(true,senha);carregar()}
+  catch(x){$('#lMsg').textContent='Sem conexão com o servidor. Verifique a internet e tente de novo.'}
+  finally{b.disabled=false;b.textContent='Entrar'}});
+/* menu do usuário */
+const fecharMenu=()=>{$('#uMenu').hidden=true;$('#bUser').setAttribute('aria-expanded','false')};
+$('#bUser').onclick=e=>{e.stopPropagation();const m=$('#uMenu');m.hidden=!m.hidden;$('#bUser').setAttribute('aria-expanded',String(!m.hidden));
+  const d=cur(),pd=podePub()&&API&&!S.local&&valid(d);$('#mDel').hidden=!pd;if(pd)$('#mDel').textContent='Excluir o dia '+fdate(d.ref)+' do painel'};
+document.addEventListener('click',e=>{if(!$('#uMenu').hidden&&!e.target.closest('#uwrap'))fecharMenu()});
+$('#mSair').onclick=()=>sair(false,'Você saiu. Até a próxima!');
+$('#mPw').onclick=()=>{fecharMenu();abrirSenha(false)};
+$('#mDel').onclick=async()=>{fecharMenu();const d=cur();if(!valid(d))return;
+  if(!confirm('Excluir a Programação Diária de '+fdate(d.ref)+'?\n\nEla some do painel de todos e do histórico. Para voltar, será preciso importar e publicar de novo.'))return;
+  try{const r=await api({acao:'excluir',ref:d.ref});if(!r)return;if(!r.ok){toast('Não foi excluído: '+(r.erro||'erro'));return}
+    S.days=S.days.filter(x=>x.ref!==d.ref);S.sel=S.days[0]?.ref||null;saveCache();render();toast('Dia '+fdate(d.ref)+' excluído');carregar()}
+  catch(e){toast('Sem conexão com o servidor')}};
+/* trocar senha */
+let pwForcado=false;
+function abrirSenha(forcado,atual){pwForcado=forcado;$('#pwX').hidden=forcado;$('#pwT').lastChild.textContent=forcado?'Crie sua senha pessoal':'Trocar senha';
+  $('#pwSub').textContent=forcado?'Este é seu primeiro acesso (ou sua senha foi redefinida). Crie uma senha só sua, com pelo menos 6 caracteres.':'Use pelo menos 6 caracteres.';
+  $('#pwA').value=atual||'';$('#pwA').closest('.fld').hidden=!!(forcado&&atual);$('#pwN').value='';$('#pwC').value='';$('#pwMsg').textContent='';$('#pwMsg').className='msg';
+  $('#pwDlg').hidden=false;setTimeout(()=>($('#pwA').closest('.fld').hidden?$('#pwN'):$('#pwA')).focus(),30)}
+$('#pwX').onclick=()=>{$('#pwDlg').hidden=true};
+$('#fPw').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pwMsg'),er=t=>{m.textContent=t;m.className='msg err'};
+  const n=$('#pwN').value;if(n.length<6)return er('A nova senha precisa ter pelo menos 6 caracteres.');if(n!==$('#pwC').value)return er('As duas senhas novas não conferem.');
+  if(n===$('#pwA').value)return er('A nova senha precisa ser diferente da atual.');
+  const b=$('#pwGo');b.disabled=true;try{const r=await api({acao:'senha',atual:$('#pwA').value,nova:n});if(!r)return;
+    if(!r.ok){er(r.erro||'Não foi possível trocar.');if(/atual/i.test(r.erro||'')){$('#pwA').closest('.fld').hidden=false;$('#pwA').value='';$('#pwA').focus()}return}
+    $('#pwDlg').hidden=true;pwForcado=false;toast('Senha alterada')}
+  catch(x){er('Sem conexão com o servidor.')}finally{b.disabled=false}});
+/* usuários (administrador) */
+let USRS=[];
+const fmtDT=v=>v?new Date(v).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—';
+function limparU(){$('#fUsr').reset();$('#uL').readOnly=false;$('#uFT').textContent='Novo usuário';$('#uSL').textContent='Senha inicial';$('#uS').placeholder='mínimo 6 caracteres';$('#uGo').textContent='Criar usuário';$('#uA').checked=true;$('#uMsg').textContent=''}
+function desenharU(){$('#usrTb').innerHTML=USRS.length?USRS.map((u,i)=>`<tr><td><b>${esc(u.login)}</b></td><td>${esc(u.nome)}</td><td><span class="chip ${u.perfil==='admin'?'adm':u.perfil==='visualizador'?'vis':''}">${esc(PERF[u.perfil]||u.perfil)}</span></td><td>${u.ativo?(u.trocar?'<span class="chip vis">aguarda 1º acesso</span>':'Ativo'):'<span class="chip off">Bloqueado</span>'}</td><td>${fmtDT(u.ultimo)}</td><td class="n"><button class="btn" data-i="${i}" style="min-height:32px">Editar</button></td></tr>`).join(''):'<tr><td colspan="6">Nenhum usuário.</td></tr>'}
+async function carregarU(){try{const r=await api({acao:'usuarios'});if(!r)return;if(!r.ok){$('#usrTb').innerHTML=`<tr><td colspan="6">${esc(r.erro||'erro')}</td></tr>`;return}USRS=r.usuarios||[];desenharU()}catch(e){$('#usrTb').innerHTML='<tr><td colspan="6">Sem conexão com o servidor.</td></tr>'}}
+$('#mUsr').onclick=()=>{fecharMenu();limparU();$('#usrDlg').hidden=false;carregarU();$('#uL').focus()};
+$('#usrX').onclick=()=>{$('#usrDlg').hidden=true};$('#uCl').onclick=limparU;
+$('#usrTb').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const u=USRS[+b.dataset.i];
+  $('#uL').value=u.login;$('#uL').readOnly=true;$('#uN').value=u.nome;$('#uP').value=u.perfil;$('#uA').checked=u.ativo;$('#uS').value='';
+  $('#uFT').textContent='Editando '+u.login;$('#uSL').textContent='Redefinir senha (opcional)';$('#uS').placeholder='deixe em branco para manter';$('#uGo').textContent='Salvar alterações';$('#uMsg').textContent='';$('#uN').focus()});
+$('#fUsr').addEventListener('submit',async e=>{e.preventDefault();const m=$('#uMsg'),er=t=>{m.textContent=t;m.className='msg err'};
+  const o={login:$('#uL').value.trim().toLowerCase(),nome:$('#uN').value.trim(),perfil:$('#uP').value,ativo:$('#uA').checked,senha:$('#uS').value};
+  const novo=!$('#uL').readOnly;if(!/^[a-z0-9._@-]{3,60}$/.test(o.login))return er('Usuário: de 3 a 60 letras minúsculas, números, ponto, hífen ou @, sem espaço nem acento.');
+  if(novo&&USRS.some(u=>u.login===o.login))return er('Já existe o usuário '+o.login+'. Clique em Editar na lista.');
+  if(novo&&o.senha.length<6)return er('Defina uma senha inicial com pelo menos 6 caracteres.');if(o.senha&&o.senha.length<6)return er('A senha precisa ter pelo menos 6 caracteres.');
+  const b=$('#uGo');b.disabled=true;try{const r=await api({acao:'salvarUsuario',usuario:o});if(!r)return;if(!r.ok)return er(r.erro||'Não foi salvo.');
+    const s=o.senha;limparU();m.className='msg';m.textContent=novo?`Usuário ${o.login} criado. Envie para a pessoa: usuário ${o.login} · senha ${s} — no 1º acesso ela cria a própria senha.`:(s?`Senha de ${o.login} redefinida para ${s}. A pessoa cria uma nova no próximo acesso.`:`Alterações de ${o.login} salvas.`);
+    if(o.login===U.login){U={...U,nome:o.nome||U.login};LS.set('pd_user',JSON.stringify(U));aplicarUsuario()}
+    carregarU()}catch(x){er('Sem conexão com o servidor.')}finally{b.disabled=false}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#usrDlg').hidden)$('#usrDlg').hidden=true;else if(!$('#pwDlg').hidden&&!pwForcado)$('#pwDlg').hidden=true;else fecharMenu()});
+/* carregamento */
 async function carregar(){
-  if(!API){S.ready=true;$('#bImp').hidden=false;if(!S.days.length&&!S.local)imp.hidden=false;render();return}
-  try{const u=API+(API.includes('?')?'&':'?')+'acao=lista&n=120&codigo='+encodeURIComponent(getCode())+'&t='+Date.now();
-    const r=await (await fetch(u)).json();
-    if(!r.ok&&r.erro==='codigo'){$('#acesso').hidden=false;$('#content').hidden=true;$('#bImp').hidden=true;S.ready=false;return}
-    $('#acesso').hidden=true;$('#offline').hidden=true;
+  if(!API){S.ready=true;aplicarUsuario();if(!S.days.length&&!S.local)imp.hidden=false;render();return}
+  if(!LS.get('pd_token')){mostrarLogin();return}
+  try{const r=await api({acao:'lista',n:120});if(!r)return;
+    if(!r.ok)throw new Error(r.erro);
+    $('#offline').hidden=true;
     S.days=(r.dias||[]).filter(valid).sort((x,y)=>y.ref.localeCompare(x.ref));saveCache();
     if(!S.sel||!S.days.some(x=>x.ref===S.sel))S.sel=S.days[0]?.ref||null}
   catch(e){const c=loadCache();if(c.length&&!S.days.length){S.days=c;if(!S.sel)S.sel=c[0].ref}$('#offline').hidden=!S.days.length}
-  S.ready=true;$('#bImp').hidden=false;render()}
-$('#fAcesso').addEventListener('submit',e=>{e.preventDefault();const c=$('#codigo').value.trim();if(!c)return;try{localStorage.setItem('pd_codigo',c)}catch(x){}$('#acMsg').textContent='Verificando…';carregar().then(()=>{$('#acMsg').textContent=$('#acesso').hidden?'':'Código incorreto.'})});
-{const c=loadCache();if(c.length){S.days=c;S.sel=c[0].ref}}
+  S.ready=true;aplicarUsuario();render()}
+if(API&&LS.get('pd_token')){const c=loadCache();if(c.length){S.days=c;S.sel=c[0].ref}}
+aplicarUsuario();
 carregar();
-setInterval(()=>{if(document.visibilityState==='visible'&&!S.pending)carregar()},5*60*1000);
-addEventListener('focus',()=>{if(!S.pending&&S.ready)carregar()});
+setInterval(()=>{if(document.visibilityState==='visible'&&!S.pending&&LS.get('pd_token'))carregar()},5*60*1000);
+addEventListener('focus',()=>{if(!S.pending&&S.ready&&LS.get('pd_token'))carregar()});
 render();
 }
 </script>
