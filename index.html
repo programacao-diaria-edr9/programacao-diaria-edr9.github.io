@@ -76,7 +76,8 @@ button.chip{cursor:pointer}
 .chf label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--ink2)}.chf input{font:500 14px Inter,sans-serif;border:1px solid #dfe4ee;border-radius:8px;height:36px;padding:0 10px;width:150px}
 .chf .cm{font-size:12px;font-weight:600;align-self:center}
 .leg2{display:flex;gap:16px;font-size:12px;color:var(--ink2);font-weight:600;margin-bottom:4px}.leg2 i{display:inline-block;margin-right:6px;vertical-align:1px}
-.lb{width:10px;height:10px;border-radius:3px;background:#9fb3e6}.ll{width:16px;height:3px;border-radius:2px;background:var(--az)}
+.lb{width:10px;height:10px;border-radius:3px;background:#9fb3e6}
+.pluv{display:flex;flex-direction:column}.pluv #chG{flex:1;min-height:320px;position:relative}.pluv #chG svg{position:absolute;inset:0;width:100%;height:100%}.pluv #chG .vazio{position:absolute;inset:0;display:grid;place-items:center}.ll{width:16px;height:3px;border-radius:2px;background:var(--az)}
 .vazio{color:var(--mu);font-size:13px;text-align:center;padding:30px 10px;background:var(--bg);border-radius:10px}
 /* tabelas */
 table.rt{width:100%;border-collapse:collapse;font-size:13px}
@@ -189,9 +190,18 @@ table.hx{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;bac
 #pdfStage{position:fixed;left:-20000px;top:0}
 .pp{width:1400px;height:990px;background:var(--bg);overflow:hidden;position:relative}
 .pp .topb{position:static}.pp .hin{padding:18px 26px 18px}.pp .hero h1{font-size:24px;margin:8px 0 2px}.pp .wrap{padding:16px 26px 0}
-.pp .pgn{position:absolute;right:26px;bottom:12px;font-size:11px;color:var(--mu)}
-@media (max-width:1100px){.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.kp{grid-template-columns:1fr 1fr}.slo{display:none}}
-@media (max-width:700px){.ufrm,.mini3{grid-template-columns:1fr}.mog{grid-template-columns:1fr}.ubtn .un,.tt2,.topb .sep,.btn .bl{display:none}.topb{padding:10px 14px}.hero h1{font-size:22px}.tab{padding:10px 12px}.wrap,.hin{padding-left:12px;padding-right:12px}.kp{grid-template-columns:1fr}.tn{grid-template-columns:auto 1fr auto auto}.tn .tnv:last-child{display:none}}
+.pp .pgx{font-size:12px;color:var(--ink2);font-weight:600}.pp .pgx small{color:var(--mu);font-weight:500;margin-left:6px}
+@media print{
+  @page{size:1400px 990px;margin:0}
+  html,body{background:#fff!important;margin:0}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body>*:not(#pdfStage){display:none!important}
+  #pdfStage{position:static!important;left:auto!important}
+  .pp{break-after:page;page-break-after:always}
+  .pp:last-child{break-after:auto;page-break-after:auto}
+}
+@media screen and (max-width:1100px){.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.kp{grid-template-columns:1fr 1fr}.slo{display:none}}
+@media screen and (max-width:700px){.ufrm,.mini3{grid-template-columns:1fr}.mog{grid-template-columns:1fr}.ubtn .un,.tt2,.topb .sep,.btn .bl{display:none}.topb{padding:10px 14px}.hero h1{font-size:22px}.tab{padding:10px 12px}.wrap,.hin{padding-left:12px;padding-right:12px}.kp{grid-template-columns:1fr}.tn{grid-template-columns:auto 1fr auto auto}.tn .tnv:last-child{display:none}}
 </style>
 </head>
 <body>
@@ -236,11 +246,11 @@ table.hx{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;bac
     <div id="vgA">
       <div class="kp" id="kpis"></div>
       <div class="grid" style="margin-top:18px">
-        <div class="g s8" id="cPluv">
+        <div class="g s8 pluv" id="cPluv">
           <div class="hd"><div><h3 id="pluvT">Pluviometria</h3><p>Chuva diária (mm) e volume acumulado no mês</p></div><div class="sp"></div><button class="bsm" id="bChuva" hidden>+ Lançar chuva</button></div>
           <form class="chf" id="fChuva" hidden><label>Data<input type="date" id="chD"></label><label>Chuva (mm)<input type="text" inputmode="decimal" id="chV" placeholder="0,0" autocomplete="off"></label><button class="bsm pri" type="submit" id="chGo">Salvar</button><span class="cm" id="chM"></span></form>
           <div class="mini3" id="chK"></div>
-          <div class="leg2"><span><i class="lb"></i>Chuva do dia (mm)</span><span><i class="ll"></i>Acumulado no mês (mm)</span></div>
+          <div class="leg2"><span><i class="lb" style="background:#c3d0f2"></i><i class="lb" style="background:#7f9be4;margin-left:-3px"></i><i class="lb" style="background:#2f5fd0;margin-left:-3px"></i>Chuva do dia (mm) · claro &lt; 10 · médio 10–30 · forte ≥ 30</span><span><i class="ll"></i>Acumulado no mês (mm)</span></div>
           <div id="chG"></div>
         </div>
         <div class="g s4 wx" id="cWx">
@@ -305,6 +315,7 @@ table.hx{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;bac
       <label class="opt"><input type="checkbox" id="pHg" checked><div><b>Histograma por frente</b><span>Tabela completa com status e legenda, subtotal por turno · sem cortar linhas entre páginas</span></div></label>
       <label class="opt" id="pMoL"><input type="checkbox" id="pMo" checked><div><b>Histograma de mão de obra</b><span>Efetivo total por função em ordem alfabética · 1 página</span></div></label>
       <button class="btn pri" id="pGo" style="width:100%;margin-top:16px;min-height:44px">Gerar PDF</button>
+      <p class="sub" style="margin:10px 0 0">Abre a janela de impressão do navegador: em <b>Destino</b>, escolha <b>Salvar como PDF</b>. O PDF sai em alta qualidade (texto nítido, igual ao painel).</p>
       <div class="msg" id="pMsg" aria-live="polite"></div>
     </div>
     <div class="g s6"><div class="hd"><div><h3>Como sai</h3><p>Cada página tem a barra com a logo e a faixa azul do painel</p></div></div>
@@ -332,7 +343,7 @@ table.hx{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;bac
       <div class="msg" id="impMsg" aria-live="polite"></div>
     </div>
   </div>
-  <div class="foot">Fagundes Construção e Mineração · Juntos temos um mundo para construir. · <span title="Versão do painel">versão 10/12 – 3</span></div>
+  <div class="foot">Fagundes Construção e Mineração · Juntos temos um mundo para construir. · <span title="Versão do painel">versão 10/12 – 7</span></div>
 </main>
 <div class="toast" id="toast"></div>
 <div id="pdfStage"></div>
@@ -581,22 +592,32 @@ function renderPluv(){
   const ks=Object.keys(CH).sort();
   if(!ks.length){$('#chK').innerHTML='';$('#chG').innerHTML=`<div class="vazio">Nenhuma chuva lançada em ${new Date(Y,M-1,1).toLocaleDateString('pt-BR',{month:'long'})}.${podePub()?' Use “+ Lançar chuva” para registrar o dia.':''}</div>`;return}
   let ac=0;const A={};ks.forEach(k=>{ac+=CH[k];A[k]=ac});
-  const W=820,H=310,pL=46,pR=46,pT=16,pB=62,gw=(W-pL-pR)/days,mxD=Math.max(10,...Object.values(CH))*1.15,mxA=Math.max(50,ac)*1.12,y1=v=>H-pB-(H-pB-pT)*v/mxD,y2=v=>H-pB-(H-pB-pT)*v/mxA;
+  const box=$('#chG'),W=Math.max(520,Math.round(box.clientWidth||820)),H=Math.max(300,Math.round(box.clientHeight||340));
+  const pL=44,pR=48,pT=26,pB=26,iw=W-pL-pR,ih=H-pT-pB,gw=iw/days;
+  const nice=(v,n)=>{const raw=v/n,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p};
+  const dMax=Math.max(10,...Object.values(CH))*1.15,aMax=Math.max(20,ac)*1.12,stD=nice(dMax,5),stA=nice(aMax,5),NT=Math.max(3,Math.ceil(dMax/stD),Math.ceil(aMax/stA)),mxD=stD*NT,mxA=stA*NT;
+  const y1=v=>pT+ih-ih*v/mxD,y2=v=>pT+ih-ih*v/mxA,xc=dd=>pL+(dd-0.5)*gw,fmt=v=>Number.isInteger(v)?v:v.toLocaleString('pt-BR');
+  const cor=v=>v>=30?'#2f5fd0':v>=10?'#7f9be4':'#c3d0f2';
   let g='',lab='',pts=[];
-  for(let k=0;k<=4;k++){const y=pT+(H-pB-pT)*k/4;g+=`<line x1="${pL}" x2="${W-pR}" y1="${y}" y2="${y}" stroke="#eef1f6"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#8a93ad">${Math.round(mxD*(4-k)/4)}</text><text x="${W-pR+6}" y="${y+4}" font-size="10" fill="#00379e">${Math.round(mxA*(4-k)/4)}</text>`}
-  for(let dd=1;dd<=days;dd++){const k=ym+'-'+pad(dd),x=pL+(dd-1)*gw;
-    if(CH[k]!=null){const v=CH[k];if(v>0)g+=`<rect x="${x+gw*.18}" y="${y1(v)}" width="${gw*.64}" height="${H-pB-y1(v)}" rx="3" fill="#9fb3e6"><title>${pad(dd)}/${pad(M)}: ${f1(v)} mm</title></rect>`;
-      const py=y2(A[k]);let ly=y1(v)-5,fc='#4b5567',sc='#fff';if(Math.abs(ly-4-py)<13){if(H-pB-y1(v)>34){ly=y1(v)+26;fc='#fff';sc='#5a74c4'}else ly=Math.min(py,ly)-12}
-      lab+=`<text x="${x+gw/2}" y="${ly}" text-anchor="middle" font-size="10" font-weight="700" fill="${fc}" stroke="${sc}" stroke-width="3" paint-order="stroke">${f1(v)}</text>`;
-      pts.push([x+gw/2,py,A[k],dd]);
-      g+=`<text x="${x+gw/2}" y="${H-pB+(dd%2?36:50)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#00379e">${f1(A[k])}</text>`}
-    g+=`<text x="${x+gw/2}" y="${H-pB+15}" text-anchor="middle" font-size="9.5" fill="#8a93ad">${pad(dd)}</text>`}
-  g+=`<line x1="${pL}" x2="${W-pR}" y1="${H-pB+26}" y2="${H-pB+26}" stroke="#eef1f6"/><text x="${pL-6}" y="${H-pB+43}" text-anchor="end" font-size="9.5" font-weight="700" fill="#00379e">Acum.</text><text x="${pL-6}" y="9" text-anchor="end" font-size="9.5" fill="#8a93ad">mm/dia</text><text x="${W-pR+6}" y="9" font-size="9.5" fill="#00379e">acum.</text>`;
-  if(pts.length)g+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="#00379e" stroke-width="2.5" stroke-linejoin="round"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#fff" stroke="#00379e" stroke-width="2"><title>Acumulado até ${pad(p[3])}/${pad(M)}: ${f1(p[2])} mm</title></circle>`).join('');
-  $('#chG').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Chuva diária e acumulado do mês">${g}${lab}</svg>`;
+  const refD=cur()?.ref;if(refD&&refD.startsWith(ym)){const dd=+refD.slice(8);g+=`<rect x="${pL+(dd-1)*gw}" y="${pT-8}" width="${gw}" height="${ih+8}" fill="#95d324" opacity=".10" rx="4"/><text x="${pL+(dd-.5)*gw}" y="${pT-12}" text-anchor="middle" font-size="10" font-weight="700" fill="#4d7a00">dia</text>`}
+  for(let k=0;k<=NT;k++){const y=pT+ih-ih*k/NT;g+=`<line x1="${pL}" x2="${W-pR}" y1="${y}" y2="${y}" stroke="${k?'#eef1f6':'#d5dbe8'}"/><text x="${pL-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#8a93ad">${fmt(stD*k)}</text><text x="${W-pR+8}" y="${y+4}" font-size="11" fill="#00379e">${fmt(stA*k)}</text>`}
+  g+=`<text x="${pL-8}" y="${pT-12}" text-anchor="end" font-size="10.5" fill="#8a93ad">mm/dia</text><text x="${W-pR+8}" y="${pT-12}" font-size="10.5" fill="#00379e">acum.</text>`;
+  for(let dd=1;dd<=days;dd++){const k=ym+'-'+pad(dd),x=xc(dd),bw=Math.min(22,gw*.62);
+    g+=`<text x="${x}" y="${pT+ih+16}" text-anchor="middle" font-size="10.5" fill="${CH[k]!=null?'#4b5567':'#b9c0d0'}" font-weight="${CH[k]!=null?600:400}">${pad(dd)}</text>`;
+    if(CH[k]==null)continue;const v=CH[k];
+    if(v>0){const y=y1(v),hh=pT+ih-y,r=Math.min(5,bw/2,hh);g+=`<path d="M${x-bw/2},${pT+ih}V${y+r}Q${x-bw/2},${y} ${x-bw/2+r},${y}H${x+bw/2-r}Q${x+bw/2},${y} ${x+bw/2},${y+r}V${pT+ih}Z" fill="${cor(v)}"><title>${pad(dd)}/${pad(M)}: ${f1(v)} mm</title></path>`}
+    lab+=`<text x="${x}" y="${(v>0?y1(v):pT+ih)-6}" text-anchor="middle" font-size="11" font-weight="700" fill="${v>0?'#1b2333':'#8a93ad'}" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${f1(v)}</text>`;
+    pts.push([x,y2(A[k]),A[k],dd]);
+  }
+  if(pts.length){const area=`M${pts[0][0]},${pT+ih}`+pts.map(p=>`L${p[0]},${p[1]}`).join('')+`L${pts[pts.length-1][0]},${pT+ih}Z`;
+    g+=`<path d="${area}" fill="#00379e" opacity=".07"/><polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="#00379e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#00379e" stroke-width="2.2"><title>Acumulado até ${pad(p[3])}/${pad(M)}: ${f1(p[2])} mm</title></circle>`).join('');
+    const l=pts[pts.length-1],tx=f1(l[2])+' mm',tw=tx.length*7+16,bx=Math.min(W-pR-tw,l[0]+10),by=Math.max(pT-4,l[1]-30);
+    lab+=`<g><rect x="${bx}" y="${by}" width="${tw}" height="22" rx="11" fill="#00379e"/><text x="${bx+tw/2}" y="${by+15}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${tx}</text></g>`}
+  $('#chG').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Chuva diária e acumulado do mês">${g}${lab}</svg>`;
   const vs=ks.map(k=>CH[k]),mx=Math.max(...vs),dm=ks[vs.indexOf(mx)];
   $('#chK').innerHTML=`<div class="hl"><span>Acumulado no mês</span><b>${f1(ac)} mm</b></div><div><span>Dias com chuva</span><b>${vs.filter(v=>v>0).length} de ${ks.length}</b> <small>lançados</small></div><div><span>Maior chuva</span><b>${f1(mx)} mm</b> <small>${dm.slice(8)}/${pad(M)}</small></div>`;
 }
+if(window.ResizeObserver){let rw=0,rh=0;new ResizeObserver(en=>{const r=en[0].contentRect;if(Math.abs(r.width-rw)>4||Math.abs(r.height-rh)>4){rw=r.width;rh=r.height;if(!$('#v-vg').hidden)renderPluv()}}).observe($('#chG'))}
 $('#bChuva').onclick=()=>{const f=$('#fChuva');f.hidden=!f.hidden;if(!f.hidden){$('#chD').value=$('#chD').value||today();$('#chV').focus()}};
 $('#fChuva').addEventListener('submit',async e=>{e.preventDefault();const data=$('#chD').value,v=parseFloat(String($('#chV').value).replace(',','.')),m=$('#chM');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(data)||isNaN(v)||v<0||v>500){m.style.color='#b42318';m.textContent='Informe a data e a chuva em mm (0 a 500).';return}
@@ -624,7 +645,7 @@ function renderWx(){const B=$('#wxB');if(!S.wx||!S.wx.d){B.innerHTML='<div class
   if(fortes.length&&(D.precipitation_sum[0]||0)>=10)fortes.unshift('hoje');
   h+=`<div class="wsum"><span>Chuva prevista · 7 dias</span><b>${f1(sum(D.precipitation_sum))} mm</b></div>`;
   h+=fortes.length?`<div class="walert"><i>!</i><span><b>Atenção ${fortes.join(', ')}:</b> previsão de 10 mm ou mais — avaliar frentes de aterro e acessos.</span></div>`:`<div class="walert ok"><i>✓</i><span>Nenhum dia com previsão de 10 mm ou mais nos próximos 7 dias.</span></div>`;
-  h+=`<div class="wsrc"><a href="https://www.climatempo.com.br/previsao-do-tempo/15-dias/cidade/2669/araxa-mg" target="_blank" rel="noopener">Ver no Climatempo ↗</a><a href="https://www.meteoblue.com/pt/tempo/semana/arax%c3%a1_brasil_3471335" target="_blank" rel="noopener">Ver no Meteoblue ↗</a><small>Open-Meteo · ${new Date(S.wx.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div>`;
+  h+=`<div class="wsrc"><a href="https://www.climatempo.com.br/previsao-do-tempo/15-dias/cidade/101/araxa-mg" target="_blank" rel="noopener">Ver no Climatempo ↗</a><a href="https://www.meteoblue.com/pt/tempo/semana/arax%c3%a1_brasil_3471691" target="_blank" rel="noopener">Ver no Meteoblue ↗</a><small>Open-Meteo · ${new Date(S.wx.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div>`;
   B.innerHTML=h}
 
 /* ---- histograma por frente ---- */
@@ -723,17 +744,16 @@ function renderPDFinfo(d){const hasMo=!!d.mo?.rows?.length;$('#pMoL').classList.
   const f=[S.hT?'turno '+S.hT:'',S.hS?{x:'só impraticáveis',a:'só operar após melhoria',o:'só haverá operação'}[S.hS]:'',S.hQ?'busca “'+S.hQ+'”':''].filter(Boolean);
   $('#pInfo').innerHTML=`<p style="margin-top:0">Dia <b>${fdate(d.ref)}</b>. Arquivo: <b>Programacao_Diaria_EDR9_${d.ref.split('-').reverse().join('-')}.pdf</b></p><p>Filtros do histograma: <b>${f.length?esc(f.join(' · ')):'nenhum (todas as frentes)'}</b>. Para mudar, ajuste na aba Histograma.</p>${hasMo?'':'<p>O Histograma de mão de obra fica de fora porque o Controle de Efetivo não foi importado para este dia.</p>'}`}
 function loadJs(src){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src===src))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('não carregou '+src));document.head.appendChild(s)})}
-function ppHead(d,sub){return `<div class="topb"><img src="logo-azul.png" alt=""><div class="sep"></div><div class="tt2">Projeto EDR9 · Araxá/MG</div><div class="sp"></div><div class="tt2">${esc(sub)}</div></div>
+function ppHead(d,sub){return `<div class="topb"><img src="logo-azul.png" alt=""><div class="sep"></div><div class="tt2">Projeto EDR9 · Araxá/MG</div><div class="sp"></div><div class="pgx">${esc(sub)}<small></small></div></div>
  <section class="hero"><div class="hin"><span class="tag">Programação diária · ${fdate(d.ref)}</span><h1>Painel Gerencial · Programação Diária</h1><p>${esc($('#lead').textContent)}</p><div class="slo">Juntos temos um mundo para construir.</div></div></section>`}
 $('#pGo').onclick=async()=>{const d=cur();if(!valid(d))return;const P={vg:$('#pVg').checked,hg:$('#pHg').checked,mo:$('#pMo').checked&&!$('#pMo').disabled};
   if(!P.vg&&!P.hg&&!P.mo){$('#pMsg').textContent='Marque pelo menos uma parte.';return}
-  const b=$('#pGo');b.disabled=true;b.textContent='Gerando PDF…';$('#pMsg').textContent='';const stage=$('#pdfStage');
-  try{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-    try{await document.fonts.ready}catch(e){}
-    const pages=[],mk=sub=>{const p=document.createElement('div');p.className='pp';p.innerHTML=ppHead(d,sub)+'<div class="wrap"></div><div class="pgn"></div>';stage.appendChild(p);pages.push(p);return p.querySelector('.wrap')};
+  const b=$('#pGo');b.disabled=true;b.textContent='Preparando…';$('#pMsg').textContent='';const stage=$('#pdfStage');stage.innerHTML='';
+  try{try{await document.fonts.ready}catch(e){}
+    const pages=[],mk=sub=>{const p=document.createElement('div');p.className='pp';p.innerHTML=ppHead(d,sub)+'<div class="wrap"></div>';stage.appendChild(p);pages.push(p);return p.querySelector('.wrap')};
     const keepV=S.view,keepM=S.hMode;
     if(P.vg){S.view='vg';render();
-      let w=null;for(const id of ['#vgA','#vgM','#vgB']){const blk=document.createElement('div');blk.innerHTML=$(id).outerHTML.replace(/ id="[^"]*"/g,'');blk.querySelectorAll('button,.chf').forEach(x=>x.remove());blk.firstElementChild.style.marginTop='0';
+      let w=null;for(const id of ['#vgA','#vgM','#vgB']){const blk=document.createElement('div');blk.innerHTML=$(id).outerHTML.replace(/ id="[^"]*"/g,'');blk.querySelectorAll('button,.chf,.wsrc a').forEach(x=>x.remove());blk.firstElementChild.style.marginTop='0';
         if(w){w.appendChild(blk);blk.style.marginTop='16px';const pg=w.closest('.pp');if(blk.getBoundingClientRect().bottom-pg.getBoundingClientRect().top>960){blk.remove();w=null}}
         if(!w){w=mk('Visão geral');w.appendChild(blk)}}}
     if(P.hg){const R=filtroHG(d),ts=turnosOf(d).filter(t=>R.some(r=>r.t===t)),LIM=990-14;
@@ -754,14 +774,15 @@ $('#pGo').onclick=async()=>{const d=cur();if(!valid(d))return;const P={vg:$('#pV
       w.innerHTML=`<div class="g"><div class="hd"><div><h3>Histograma de mão de obra</h3><p>Efetivo total por função · fonte: ${esc(d.mo.file||'Controle de Efetivo')}, aba Resumo</p></div></div>${moGrid(R,'')}</div>`;
       const g=w.querySelector('.g');if(g.scrollHeight>760)w.querySelectorAll('.mog .rt td').forEach(td=>{td.style.padding='3px 10px';td.style.fontSize='11.5px'})}
     S.view=keepV;S.hMode=keepM;render();
-    pages.forEach((p,i)=>p.querySelector('.pgn').textContent='Página '+(i+1)+' de '+pages.length+' · gerado em '+new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}));
-    const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
-    for(let i=0;i<pages.length;i++){$('#pMsg').textContent='Montando página '+(i+1)+' de '+pages.length+'…';
-      const cv=await html2canvas(pages[i],{scale:2.2,backgroundColor:'#f3f5f9',useCORS:true,logging:false,width:1400,height:990,windowWidth:1400});
-      if(i)doc.addPage();doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,297,210)}
-    doc.save('Programacao_Diaria_EDR9_'+d.ref.split('-').reverse().join('-')+'.pdf');$('#pMsg').textContent='PDF gerado ('+pl(pages.length,'página','páginas')+').';toast('PDF gerado')}
+    const quando=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+    pages.forEach((p,i)=>p.querySelector('.pgx small').textContent='· página '+(i+1)+' de '+pages.length+' · gerado em '+quando);
+    await Promise.all([...stage.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+    const tit=document.title;document.title='Programacao_Diaria_EDR9_'+d.ref.split('-').reverse().join('-');
+    $('#pMsg').innerHTML='Na janela de impressão, escolha <b>Salvar como PDF</b> e clique em <b>Salvar</b>.';
+    await new Promise(r=>setTimeout(r,60));window.print();
+    document.title=tit;$('#pMsg').textContent=pl(pages.length,'página','páginas')+' prontas. Se não salvou, clique em Gerar PDF de novo.'}
   catch(e){$('#pMsg').textContent='Não foi possível gerar o PDF: '+e.message}
-  finally{stage.innerHTML='';b.disabled=false;b.textContent='Gerar PDF'}};
+  finally{setTimeout(()=>{stage.innerHTML=''},500);b.disabled=false;b.textContent='Gerar PDF'}};
 
 /* ================= instalar no PC ================= */
 let instEv=null;
@@ -848,7 +869,7 @@ async function carregar(){
   if(!LS.get('pd_token')){mostrarLogin();return}
   try{const r=await api({acao:'lista',n:120});if(!r)return;if(!r.ok)throw new Error(r.erro);
     $('#offline').hidden=true;
-    S.days=(r.dias||[]).filter(valid).sort((x,y)=>y.ref.localeCompare(x.ref));saveCache();
+    {const m={};(r.dias||[]).filter(valid).forEach(x=>{if(!m[x.ref]||String(x.importedAt||'')>String(m[x.ref].importedAt||''))m[x.ref]=x});S.days=Object.values(m).sort((x,y)=>y.ref.localeCompare(x.ref))}saveCache();
     if(r.chuvas){S.chuvas=r.chuvas;LS.set('pd_chuvas',JSON.stringify(S.chuvas))}
     if(!S.sel||!S.days.some(x=>x.ref===S.sel))S.sel=S.days[0]?.ref||null}
   catch(e){const c=loadCache();if(c.length&&!S.days.length){S.days=c;if(!S.sel)S.sel=c[0].ref}$('#offline').hidden=!S.days.length}
