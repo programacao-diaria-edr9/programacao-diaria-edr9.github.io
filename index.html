@@ -332,7 +332,7 @@ table.hx{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;bac
       <div class="msg" id="impMsg" aria-live="polite"></div>
     </div>
   </div>
-  <div class="foot">Fagundes Construção e Mineração · Juntos temos um mundo para construir.</div>
+  <div class="foot">Fagundes Construção e Mineração · Juntos temos um mundo para construir. · <span title="Versão do painel">versão 10/12 – 2</span></div>
 </main>
 <div class="toast" id="toast"></div>
 <div id="pdfStage"></div>
@@ -420,7 +420,7 @@ const IDX={2:'FF0000',3:'00FF00',5:'FFFF00',10:'FF0000',11:'00FF00',13:'FFFF00',
 function rgbOf(c){if(!c||!c.s)return null;const f=c.s.fgColor||c.s.bgColor;if(!f)return null;let h=null;
   if(f.rgb&&/^[0-9A-F]{6,8}$/i.test(f.rgb))h=f.rgb.slice(-6);else if(f.theme!=null)h=THEME[f.theme];else if(f.indexed!=null)h=IDX[f.indexed];
   if(!h)return null;let r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
-  if(f.tint){const t=f.tint;[r,g,b]=[r,g,b].map(v=>t>0?v+(255-v)*t:v*(1+t))}return [r,g,b]}
+  if(f.tint&&!(f.rgb&&/^[0-9A-F]{6,8}$/i.test(f.rgb))){const t=f.tint;[r,g,b]=[r,g,b].map(v=>t>0?v+(255-v)*t:v*(1+t))}return [r,g,b]}
 function stCor(rgb){if(!rgb)return null;const[r,g,b]=rgb.map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<.08)return null;
   let h;if(mx===r)h=60*(((g-b)/(mx-mn))%6);else if(mx===g)h=60*((b-r)/(mx-mn)+2);else h=60*((r-g)/(mx-mn)+4);if(h<0)h+=360;
   if(h<22||h>=330)return 'x';if(h<75)return 'a';if(h<175)return 'o';return null}
@@ -435,41 +435,46 @@ function lerAba(ws,nomeAba,arq){
   const g=gridOf(ws),h=achaCab(g);if(h<0)return null;
   const H=g[h].map(x=>String(x??'').trim()),N=H.map(norm),ix=k=>N.indexOf(k);
   const iF=ix('FRENTE'),iL=ix('LOCAL'),iR=N.findIndex(x=>x.startsWith('RESPONSAVEL')),iA=ix('ATIVIDADE'),iTE=N.findIndex(x=>x.startsWith('TOTAL EQUIP')),iTF=N.findIndex(x=>x.startsWith('TOTAL EFETIVO')),iT=ix('TURNO'),iS=ix('STATUS');
-  if(!(iA<iTE&&iTE<iTF))throw new Error(`Aba "${nomeAba}": a ordem das colunas mudou (Atividade, equipamentos, Total equip., efetivo, Total efetivo).`);
-  const eqI=[],efI=[];for(let j=iA+1;j<iTE;j++)if(H[j]&&j!==iS)eqI.push(j);for(let j=iTE+1;j<iTF;j++)if(H[j]&&j!==iS)efI.push(j);
+  /* colunas pelo nome, não pela posição: funções de pessoas são ENC, TST, Operadores e Motoristas; o resto depois de Atividade é equipamento */
+  const EFN=/^(ENC|ENCARREGADOS?|TST( AREA)?|OPERADORES|OPR|MOTORISTAS|MOT)$/;
+  const eqI=[],efI=[];for(let j=iA+1;j<H.length;j++){if(!H[j]||j===iS||j===iTE||j===iTF||j===iT)continue;if(/^TOTAL/.test(N[j]))continue;(EFN.test(N[j])?efI:eqI).push(j)}
+  if(!eqI.length||!efI.length)throw new Error(`Aba "${nomeAba}"${arq?' ('+arq+')':''}: não encontrei as colunas de equipamentos e de pessoas (ENC, TST ÁREA, Operadores, Motoristas).`);
   const turnoAba=iT<0?turnoDe(nomeAba,arq):null;
   if(iT<0&&!turnoAba)throw new Error(`Não consegui saber o turno da aba "${nomeAba}"${arq?' ('+arq+')':''}. Use o nome "Turno A", "Turno B" ou "Turno C" na aba ou no arquivo.`);
-  const rows=[],avisos=[];let disp=null,dim=null,dispDia=null,dispEf=null;
+  const rows=[],avisos=[],laranja=[];let disp=null,dim=null,dispDia=null,dispEf=null;
   for(let i=h+1;i<g.length;i++){const r=g[i]||[];const rot=norm([r[0],r[1],r[2],r[3]].filter(v=>v!=null&&String(v).trim()).map(String).join(' '));
-    if(/^HISTOGRAMA/.test(rot)){const v=eqI.map(j=>num(r[j]));if(/TOTAL DISPON/.test(rot)){disp=v;if(efI.some(j=>r[j]!=null&&String(r[j]).trim()!==''))dispEf=efI.map(j=>num(r[j]))}else if(/DIMENSIONADO/.test(rot))dim=v;else if(/DISPON/.test(rot))dispDia=v;continue}
+    if(/^HISTOGRAMA/.test(rot)){const v=eqI.map(j=>num(r[j]));if(/TOTAL DISPON/.test(rot)){disp=v;if(efI.every(j=>r[j]!=null&&String(r[j]).trim()!==''))dispEf=efI.map(j=>num(r[j]))}else if(/DIMENSIONADO/.test(rot))dim=v;else if(/DISPON/.test(rot))dispDia=v;continue}
     if(/^(LEGENDA|RESUMO|TOTAL\b)/.test(rot)){if(rows.length)break;continue}
     if(disp||dim)continue;
     const loc=String(r[iL]??'').trim();if(!loc)continue;
     const t=iT>=0?String(r[iT]??'').trim().toUpperCase():turnoAba;if(!t)continue;
     let st=iS>=0?stTxt(r[iS]):null;
-    if(!st&&iT<0){const addr=c=>ws[XLSX.utils.encode_cell({r:i,c})];for(const c of [iF,iL,iR,iA,0,1]){if(c<0)continue;st=stCor(rgbOf(addr(c)));if(st)break}}
+    if(!st&&iT<0){const addr=c=>ws[XLSX.utils.encode_cell({r:i,c})];for(const c of [iF,iL,iR,iA,0,1]){if(c<0)continue;const rgb=rgbOf(addr(c));st=stCor(rgb);if(st){if(st==='x'&&rgb&&rgb[1]-rgb[2]>8&&rgb[0]-rgb[1]<45)laranja.push(r[iF]);break}}}
     const o={t,f:r[iF]??'',local:loc,resp:String(r[iR]??'').trim(),ativ:String(r[iA]??'').trim(),eq:eqI.map(j=>num(r[j])),ef:efI.map(j=>num(r[j]))};
     if(st)o.st=st;
     if(r[iTE]!=null&&String(r[iTE]).trim()!==''&&Math.abs(num(r[iTE])-sum(o.eq))>0.01)avisos.push(`Turno ${t}, frente ${esc(o.f)}: soma dos equipamentos (${sum(o.eq)}) diferente do "Total equip." (${num(r[iTE])}).`);
     if(r[iTF]!=null&&String(r[iTF]).trim()!==''&&Math.abs(num(r[iTF])-sum(o.ef))>0.01)avisos.push(`Turno ${t}, frente ${esc(o.f)}: soma do efetivo (${sum(o.ef)}) diferente do "Total efetivo" (${num(r[iTF])}).`);
     rows.push(o)}
+  if(laranja.length)avisos.push(`Turno ${turnoAba}: ${laranja.length===1?'a frente '+laranja[0]+' está':'as frentes '+laranja.join(', ')+' estão'} pintada${laranja.length>1?'s':''} de laranja claro, cor que não está na legenda. Considerei <b>Impraticável (vermelho)</b>.`);
   if(dim){const s=eqI.map((_,k)=>sum(rows.map(r=>r.eq[k])));const dif=s.map((v,k)=>v!==dim[k]?H[eqI[k]]:null).filter(Boolean);if(dif.length)avisos.push(`Turno ${turnoAba}: a linha "Histograma dimensionado para o dia" não bate com a soma das frentes em ${dif.join(', ')}.`)}
-  return {eqCols:eqI.map(j=>H[j]),efCols:efI.map(j=>H[j]),rows,disp,dispEf,avisos,consol:iT>=0,turno:turnoAba,aba:nomeAba};
+  return {eqCols:eqI.map(j=>H[j]),efCols:efI.map(j=>H[j]),rows,disp,dispEf,avisos,consol:iT>=0,turno:turnoAba,aba:nomeAba,arq};
 }
 /* junta as abas/arquivos da programação em um dia */
 function montarProg(partes){
   if(!partes.length)throw new Error('Não encontrei a tabela das frentes (colunas Frente, Local, Responsável, Atividade, Total equip. e Total efetivo).');
   const base=partes[0],eqCols=base.eqCols,efCols=base.efCols,avisos=[];
-  const rows=[],vistos={};let disp=null,dispEf=null;
+  const rows=[],vistos={},dispPor={};let disp=null,dispEf=null;
   for(const p of partes){
     if(!p.consol){if(vistos[p.turno]){avisos.push(`O turno ${p.turno} apareceu duas vezes (abas "${vistos[p.turno]}" e "${p.aba}"). Usei a primeira.`);continue}vistos[p.turno]=p.aba}
     const mE=eqCols.map(c=>p.eqCols.findIndex(x=>norm(x)===norm(c))),mF=efCols.map(c=>p.efCols.findIndex(x=>norm(x)===norm(c)));
     const faltE=p.eqCols.filter(c=>!eqCols.some(x=>norm(x)===norm(c))),faltF=p.efCols.filter(c=>!efCols.some(x=>norm(x)===norm(c)));
-    if(faltE.length||faltF.length)throw new Error(`A aba "${p.aba}" tem colunas diferentes das outras: ${[...faltE,...faltF].join(', ')}.`);
+    if(faltE.length||faltF.length)throw new Error(`A aba "${p.aba}"${p.arq?' ('+p.arq+')':''} tem colunas que os outros turnos não têm: ${[...faltE,...faltF].join(', ')}.`);
     p.rows.forEach(r=>rows.push({...r,eq:mE.map(k=>k<0?0:r.eq[k]),ef:mF.map(k=>k<0?0:r.ef[k])}));
-    if(p.disp){const d=mE.map(k=>k<0?0:p.disp[k]);if(!disp)disp=d;else if(d.some((v,k)=>v!==disp[k]))avisos.push(`O "Histograma total disponível na EDR-09" do turno ${p.turno} é diferente do primeiro turno lido. Usei o maior valor de cada tipo.`),disp=disp.map((v,k)=>Math.max(v,d[k]))}
+    if(p.disp){const d=mE.map(k=>k<0?0:p.disp[k]);dispPor[p.turno||p.aba]=d;disp=disp?disp.map((v,k)=>Math.max(v,d[k])):d}
     if(p.dispEf){const d=mF.map(k=>k<0?0:p.dispEf[k]);dispEf=dispEf?dispEf.map((v,k)=>Math.max(v,d[k])):d}
     avisos.push(...p.avisos)}
+  const tsD=Object.keys(dispPor);if(tsD.length>1){const dif=eqCols.map((c,k)=>new Set(tsD.map(t=>dispPor[t][k])).size>1?`${eqAb(c)[0]} (${tsD.map(t=>t+' '+dispPor[t][k]).join(' · ')})`:null).filter(Boolean);
+    if(dif.length)avisos.unshift(`O "Histograma total disponível na EDR-09" está diferente entre os turnos em: ${dif.join('; ')}. Usei o maior valor de cada tipo.`)}
   if(!rows.length)throw new Error('Nenhuma frente encontrada abaixo do cabeçalho.');
   const ord={A:1,B:2,C:3};rows.sort((a,b)=>(ord[a.t]||9)-(ord[b.t]||9)||(num(a.f)-num(b.f)));
   const d={eqCols,efCols,rows};if(disp)d.disp=disp;if(dispEf)d.dispEf=dispEf;
@@ -510,12 +515,12 @@ function dispPessoas(d){
   if(Array.isArray(d.dispEf)&&d.dispEf.length===d.efCols.length&&sum(d.dispEf)>0)return {v:d.dispEf,src:'prog'};
   if(d.mo?.rows?.length){const v=d.efCols.map(c=>{const k=faAb(c)[0],fn=MAPF[k];return fn?sum(d.mo.rows.filter(r=>fn(norm(r.f))).map(r=>r.e)):null});if(v.every(x=>x!=null)){const tot=d.mo.tot??sum(d.mo.rows.map(r=>r.e));return {v,src:'mo',outros:Math.max(0,tot-sum(v)),tot}}}
   return {v:null,src:''}}
-function compTab(kSel,tSel,rot,nomes,dim,disp,dupla){
-  const has=!!disp,td=has?sum(disp):0,tdim=sum(dim);
+function compTab(kSel,tSel,rot,nomes,dim,disp,dupla,totD){
+  const has=!!disp,td=has?(totD??sum(disp)):0,tdim=sum(dim);
   $(kSel).innerHTML=`<div><span>Dimensionado para o dia</span><b>${nf(tdim)}</b></div><div><span>Total disponível na EDR-09</span><b>${has?nf(td):'—'}</b></div><div class="hl"><span>À disposição no dia</span><b${has&&td-tdim<0?' style="color:#b42318"':''}>${has?nf(td-tdim):'—'}</b></div>`;
   $(tSel).innerHTML=`<div style="overflow-x:auto"><table class="rt"><thead><tr><th class="l">${rot}</th><th>Dimensionado<br>para o dia</th><th>Total disponível<br>na EDR-09</th><th>À disposição<br>no dia</th><th class="l">Utilização</th></tr></thead><tbody>${nomes.map((n,i)=>{const p=dim[i],t=has?disp[i]:null,x=has?t-p:null;
     return `<tr><td class="l" title="${esc(n[1])}"><b${dupla?' class="ab"':''}>${esc(n[0])}</b>${dupla&&n[1]!==n[0]?` <span style="color:var(--mu);font-size:11.5px">${esc(n[1])}</span>`:''}</td><td>${nf(p)}</td><td>${has?nf(t):'—'}</td><td class="dsp${!has||x===0?' zz':''}"${x<0?' style="color:#b42318"':''}>${has?(x?nf(x):'–'):'—'}</td><td class="l">${has&&t?`<div class="oc"><i style="width:${Math.min(100,p/t*100).toFixed(0)}%"></i></div><small>${Math.round(p/t*100)}%</small>`:''}</td></tr>`}).join('')}
-  <tr class="sub"><td class="l">Total</td><td>${nf(tdim)}</td><td>${has?nf(td):'—'}</td><td>${has?nf(td-tdim):'—'}</td><td class="l">${has&&td?`<small>${Math.round(tdim/td*100)}%</small>`:''}</td></tr></tbody></table></div>`}
+  <tr class="sub"><td class="l">Total</td><td>${nf(tdim)}</td><td>${has?nf(td):'—'}</td><td>${has?nf(td-tdim):'—'}</td><td class="l">${has&&td?`<small>${Math.round(tdim/td*100)}%</small>`:''}</td></tr></tbody></table></div>${totD!=null&&has?`<p style="font-size:11.5px;color:var(--mu);margin:8px 0 0">O total disponível (${nf(td)}) é o efetivo total do Histograma de mão de obra e inclui as demais funções.</p>`:''}`}
 
 
 /* ================= render ================= */
@@ -553,8 +558,7 @@ function renderVG(d){
   compTab('#eqK','#eqT','Equipamento',d.eqCols.map(c=>eqAb(c)),A.eq,ehas?d.disp:null);
   const P=dispPessoas(d);
   $('#peSub').textContent=P.src==='prog'?'À disposição no dia = total disponível na EDR-09 − dimensionado para o dia':P.src==='mo'?'Total disponível = efetivo total do Histograma de mão de obra · à disposição = disponível − dimensionado':'Dimensionado = soma dos turnos · importe o Controle de Efetivo para ver o total disponível';
-  if(P.src==='mo'&&P.outros>0)compTab('#peK','#peT','Função',[...d.efCols.map(c=>faAb(c)),['Demais','Demais funções do Controle de Efetivo']],[...A.ef,0],[...P.v,P.outros],true);
-  else compTab('#peK','#peT','Função',d.efCols.map(c=>faAb(c)),A.ef,P.v,true);
+  compTab('#peK','#peT','Função',d.efCols.map(c=>faAb(c)),A.ef,P.v,true,P.src==='mo'?P.tot:null);
   /* resumo por turno */
   $('#tnL').innerHTML=ts.map(t=>{const R=d.rows.filter(r=>r.t===t),g=agg(d,R);return `<div class="tn"><span class="tb">${esc(t)}</span><div class="tnx"><b>Turno ${esc(t)}</b><span>${HOR[t]||''}</span></div><div class="tnv"><b>${g.n}</b><span>frentes</span></div><div class="tnv"><b>${nf(g.tef)}</b><span>pessoas</span></div><div class="tnv"><b>${nf(g.teq)}</b><span>equip.</span></div></div>`}).join('')+
    `<div class="tot"><span>Total do dia</span><span>${pl(A.n,'frente','frentes')} · ${pl(A.tef,'pessoa','pessoas')} · ${nf(A.teq)} equip. mobilizados</span></div>`;
