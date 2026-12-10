@@ -61,20 +61,31 @@ Para cadastrar: clique no seu nome (canto superior direito) >
 Criar usuário. Envie o link + usuário + senha para a pessoa; no 1º acesso
 ela cria a própria senha.
 Para bloquear alguém: Editar > desmarque "Acesso ativo" > Salvar (a pessoa
-sai na hora). Para quem esqueceu a senha: Editar > Redefinir senha.
-
 ------------------------------------------------------------
 ROTINA DIÁRIA (editor ou administrador)
 ------------------------------------------------------------
-1. Entrar no painel > Importar planilha > escolher o
-   Quantitativo_Consolidado_ABC.xlsx.
-2. Conferir a data de referência e clicar em "Publicar no painel".
-   O nome de quem publicou entra automaticamente.
-3. Todos passam a ver o dia, e o histórico entra na planilha Google:
+1. Entrar no painel > aba Importar.
+2. Programação do dia: arraste a planilha com as abas Turno A, B e C
+   (ou os três arquivos de uma vez). O turno vem do nome da aba ou do
+   arquivo ("Turno A", "Turno B", "Turno C").
+   • Status de cada frente: pela cor da linha (verde, amarelo, vermelho)
+     ou por uma coluna "Status" com V, ! ou X.
+   • As linhas "Histograma total disponível na EDR-09" alimentam o
+     total disponível e o "à disposição no dia".
+   • O painel confere as somas e mostra avisos antes de publicar.
+3. Controle de Efetivo: arraste o Controle_de_Efetivo_Fagundes.xlsx.
+   Só a aba "Resumo" é lida (efetivo total por função).
+   Pode ser importado junto ou depois (ele entra no dia escolhido).
+4. Conferir a data de referência e clicar em "Publicar no painel".
+   "Pré-visualizar" mostra como fica sem publicar.
+5. Chuva: na Visão geral, "+ Lançar chuva" (data e mm). Lançar de novo a
+   mesma data corrige o valor. Fica na aba "Pluviometria" da planilha.
+
+O histórico entra na planilha Google:
    • aba "Dias" ........ um dia por linha (totais do dia)
-   • aba "Historico" ... uma linha por frente e turno, pronta para filtrar,
-                         usar no Excel ou no Power BI.
-   Publicar de novo a mesma data substitui o dia, sem duplicar.
+   • aba "Historico" ... uma linha por frente e turno, com o status
+   • aba "Pluviometria"  chuva por dia
+Publicar de novo a mesma data substitui o dia, sem duplicar.
 
 ------------------------------------------------------------
 BOM SABER
