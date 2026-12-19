@@ -343,7 +343,7 @@ table.hx{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;bac
       <div class="msg" id="impMsg" aria-live="polite"></div>
     </div>
   </div>
-  <div class="foot">Fagundes Construção e Mineração · Juntos temos um mundo para construir. · <span title="Versão do painel">versão 10/12 – 7</span></div>
+  <div class="foot">Fagundes Construção e Mineração · Juntos temos um mundo para construir. · <span title="Versão do painel">versão 19/12 – 1</span></div>
 </main>
 <div class="toast" id="toast"></div>
 <div id="pdfStage"></div>
@@ -416,7 +416,7 @@ function toast(t){const x=$('#toast');x.textContent=t;x.style.display='block';cl
 const HOR={A:'03h às 07h',B:'07h às 17h',C:'a partir das 17h'};
 /* nomes de exibição — a planilha segue com a sigla */
 const AB={'EH':['Esc. Hidráulica','Escavadeira Hidráulica'],'TE':['Trat. Esteira','Trator de Esteira'],'EH MINI':['Esc. Hidr. Mini','Escavadeira Hidráulica Mini'],'MN':['Motoniv','Motoniveladora'],'TA':['Trat. Agrícola','Trator Agrícola'],'PC':['Pá Carreg','Pá Carregadeira'],'RC':['Rolo Compact','Rolo Compactador'],'PIPA':['Cam. Pipa','Caminhão-Pipa'],'CB':['Cam. Basc','Caminhão Basculante']};
-const FA={'ENC':['ENC','Encarregados'],'TST AREA':['TST','Técnicos de Segurança do Trabalho'],'TST':['TST','Técnicos de Segurança do Trabalho'],'OPERADORES':['OPR','Operadores'],'MOTORISTAS':['MOT','Motoristas']};
+const FA={'ENC':['ENC','Encarregados'],'TST AREA':['TST','Técnicos de Segurança do Trabalho'],'TST':['TST','Técnicos de Segurança do Trabalho'],'SERVENTES':['SER','Serventes'],'SERVENTE':['SER','Serventes'],'OPERADORES':['OPR','Operadores'],'MOTORISTAS':['MOT','Motoristas']};
 const eqAb=c=>(AB[norm(c)]||[c,c]),faAb=c=>(FA[norm(c)]||[c,c]);
 const FIXF={'OPERADOR RETRO ESCAVADEIRA':'Operador de Retroescavadeira','TECNICO SEGURANCA DO TRABALHO':'Técnico de Segurança do Trabalho','SUPERVISOR TECNICO SEGURANCA TRABALHO':'Supervisor Técnico de Segurança do Trabalho','TECNICO MEIO AMBIENTE':'Técnico de Meio Ambiente','CONTROLADOR SODEP | TRIMBLE':'Controlador SODEP | Trimble','OPERADOR ESCAVADEIRA':'Operador de Escavadeira','OPERADOR MOTONIVELADORA':'Operador de Motoniveladora','OPERADOR PA CARREGADEIRA':'Operador de Pá Carregadeira','OPERADOR ROLO COMPACTADOR':'Operador de Rolo Compactador','OPERADOR TRATOR AGRICOLA':'Operador de Trator Agrícola','OPERADOR TRATOR ESTEIRA':'Operador de Trator de Esteira','OPERADOR GUINDASTE / MUNCK':'Operador de Guindaste / Munck'};
 const nomeF=f=>FIXF[norm(f)]||cap(f);
@@ -450,8 +450,9 @@ function lerAba(ws,nomeAba,arq){
   const H=g[h].map(x=>String(x??'').trim()),N=H.map(norm),ix=k=>N.indexOf(k);
   const iF=ix('FRENTE'),iL=ix('LOCAL'),iR=N.findIndex(x=>x.startsWith('RESPONSAVEL')),iA=ix('ATIVIDADE'),iTE=N.findIndex(x=>x.startsWith('TOTAL EQUIP')),iTF=N.findIndex(x=>x.startsWith('TOTAL EFETIVO')),iT=ix('TURNO'),iS=ix('STATUS');
   /* colunas pelo nome, não pela posição: funções de pessoas são ENC, TST, Operadores e Motoristas; o resto depois de Atividade é equipamento */
-  const EFN=/^(ENC|ENCARREGADOS?|TST( AREA)?|OPERADORES|OPR|MOTORISTAS|MOT)$/;
-  const eqI=[],efI=[];for(let j=iA+1;j<H.length;j++){if(!H[j]||j===iS||j===iTE||j===iTF||j===iT)continue;if(/^TOTAL/.test(N[j]))continue;(EFN.test(N[j])?efI:eqI).push(j)}
+  const EFN=/^(ENC|ENCARREGADOS?|TST( AREA)?|SERVENTES?|AJUDANTES?|OPERADORES|OPR|MOTORISTAS|MOT)$/;
+  const fEF=N.findIndex((x,j)=>j>iA&&EFN.test(x)),depoisTE=iTE>=0&&fEF>iTE;
+  const eqI=[],efI=[];for(let j=iA+1;j<H.length;j++){if(!H[j]||j===iS||j===iTE||j===iTF||j===iT)continue;if(/^TOTAL/.test(N[j]))continue;((EFN.test(N[j])||(depoisTE&&j>iTE&&(iTF<0||j<iTF)))?efI:eqI).push(j)}
   if(!eqI.length||!efI.length)throw new Error(`Aba "${nomeAba}"${arq?' ('+arq+')':''}: não encontrei as colunas de equipamentos e de pessoas (ENC, TST ÁREA, Operadores, Motoristas).`);
   const turnoAba=iT<0?turnoDe(nomeAba,arq):null;
   if(iT<0&&!turnoAba)throw new Error(`Não consegui saber o turno da aba "${nomeAba}"${arq?' ('+arq+')':''}. Use o nome "Turno A", "Turno B" ou "Turno C" na aba ou no arquivo.`);
@@ -526,7 +527,7 @@ function agg(d,rows){const ts=[...new Set(rows.map(r=>r.t))];
   return {n:rows.length,eq,ef,teq:sum(eq),tef:sum(ef),locs:new Set(rows.map(r=>norm(r.local))).size}}
 const temSt=d=>d.rows.some(r=>r.st);
 /* total disponível de pessoas: 1º a linha "Histograma total disponível na EDR-09" da programação; senão o Controle de Efetivo */
-const MAPF={ENC:f=>/^ENCARREGADO DE (PRODUCAO|TERRAPLENAGEM|TRANSPORTE|CONSTRUCAO CIVIL)/.test(f),TST:f=>/^TECNICO (DE )?SEGURANCA DO TRABALHO/.test(f),OPR:f=>/^OPERADOR /.test(f),MOT:f=>/^MOTORISTA \(CAMINHOES/.test(f)};
+const MAPF={ENC:f=>/^ENCARREGADO DE (PRODUCAO|TERRAPLENAGEM|TRANSPORTE|CONSTRUCAO CIVIL)/.test(f),TST:f=>/^TECNICO (DE )?SEGURANCA DO TRABALHO/.test(f),SER:f=>/^(SERVENTE|AJUDANTE DE TERRAPLENAGEM)/.test(f),OPR:f=>/^OPERADOR /.test(f),MOT:f=>/^MOTORISTA \(CAMINHOES/.test(f)};
 function dispPessoas(d){
   if(Array.isArray(d.dispEf)&&d.dispEf.length===d.efCols.length&&sum(d.dispEf)>0)return {v:d.dispEf,src:'prog'};
   if(d.mo?.rows?.length){const v=d.efCols.map(c=>{const k=faAb(c)[0],fn=MAPF[k];return fn?sum(d.mo.rows.filter(r=>fn(norm(r.f))).map(r=>r.e)):null});if(v.every(x=>x!=null)){const tot=d.mo.tot??sum(d.mo.rows.map(r=>r.e));return {v,src:'mo',outros:Math.max(0,tot-sum(v)),tot}}}
