@@ -73,6 +73,12 @@ ROTINA DIÁRIA (editor ou administrador)
    • As linhas "Histograma total disponível na EDR-09" alimentam o
      total disponível e o "à disposição no dia".
    • O painel confere as somas e mostra avisos antes de publicar.
+   • Se a planilha tiver várias abas com datas (ex.: 17_12, 18_12, 19_12),
+     o painel mostra a lista de datas e importa só a escolhida. As outras
+     abas não são alteradas.
+   • As colunas são reconhecidas pelo nome, em qualquer ordem (EH, TE,
+     EH MINI, MN, TA, PC, RC, PIPA, CB / ENC, TST, Serventes, Operadores,
+     Motoristas). Colunas de texto extras (ex.: Observação) são ignoradas.
 3. Controle de Efetivo: arraste o Controle_de_Efetivo_Fagundes.xlsx.
    Só a aba "Resumo" é lida (efetivo total por função).
    Pode ser importado junto ou depois (ele entra no dia escolhido).

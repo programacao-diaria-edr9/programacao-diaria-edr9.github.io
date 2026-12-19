@@ -343,7 +343,7 @@ table.hx{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;bac
       <div class="msg" id="impMsg" aria-live="polite"></div>
     </div>
   </div>
-  <div class="foot">Fagundes Construção e Mineração · Juntos temos um mundo para construir. · <span title="Versão do painel">versão 19/12 – 3</span></div>
+  <div class="foot">Fagundes Construção e Mineração · Juntos temos um mundo para construir. · <span title="Versão do painel">versão 19/12 – 4</span></div>
 </main>
 <div class="toast" id="toast"></div>
 <div id="pdfStage"></div>
@@ -471,6 +471,7 @@ function lerAba(ws,nomeAba,arq){
   const eqI=[],efI=[];cls.forEach((c,j)=>{if(c==='eq')eqI.push(j);else if(c==='ef')efI.push(j)});
   if(!eqI.length||!efI.length)throw new Error(`Aba "${nomeAba}"${arq?' ('+arq+')':''}: não encontrei as colunas de equipamentos e de pessoas.`);
   const nomeCol=j=>cls[j]==='eq'?(canEq(H[j])||H[j]):(canEf(H[j])||H[j]);
+  {const vis={};for(const j of [...eqI,...efI]){const k=norm(nomeCol(j));if(vis[k]!=null)throw new Error(`Aba "${nomeAba}"${arq?' ('+arq+')':''}: a coluna ${nomeCol(j)} aparece duas vezes ("${H[vis[k]]}" e "${H[j]}"). Deixe só uma e importe de novo.`);vis[k]=j}}
   const turnoAba=iT<0?turnoDe(nomeAba,arq):null;
   if(iT<0&&!turnoAba)throw new Error(`Não consegui saber o turno da aba "${nomeAba}"${arq?' ('+arq+')':''}. Coloque "Turno A", "Turno B" ou "Turno C" no nome do arquivo ou da aba.`);
   /* legenda da planilha: a cor ao lado de V / ! / X define o status de cada cor */
@@ -478,10 +479,14 @@ function lerAba(ws,nomeAba,arq){
   const rows=[],avisos=[...adiv],laranja=[];let disp=null,dim=null,dispEf=null;
   if(iTE<0||iTF<0)avisos.push(`Aba "${esc(nomeAba)}": sem a coluna ${iTE<0?'"Total equip."':''}${iTE<0&&iTF<0?' e ':''}${iTF<0?'"Total efetivo"':''} — não deu para conferir as somas de cada frente.`);
   for(let i=h+1;i<g.length;i++){const r=g[i]||[];const rot=norm([r[0],r[1],r[2],r[3]].filter(v=>v!=null&&String(v).trim()).map(String).join(' '));
-    if(/^HISTOGRAMA|^TOTAL DISPON|^DIMENSIONADO|^DISPONIVEL/.test(rot)){const v=eqI.map(j=>num(r[j]));if(/TOTAL DISPON/.test(rot)){disp=v;if(efI.every(j=>r[j]!=null&&String(r[j]).trim()!==''))dispEf=efI.map(j=>num(r[j]))}else if(/DIMENSIONAD/.test(rot))dim=v;continue}
+    if(/^HISTOGRAMA|^TOTAL DISPON|^DIMENSIONADO|^DISPONIVEL/.test(rot)){const v=eqI.map(j=>num(r[j]));if(/TOTAL DISPON/.test(rot)&&eqI.some(j=>r[j]!=null&&String(r[j]).trim()!=='')){disp=v;if(efI.every(j=>r[j]!=null&&String(r[j]).trim()!==''))dispEf=efI.map(j=>num(r[j]))}else if(/DIMENSIONAD/.test(rot)&&eqI.some(j=>r[j]!=null&&String(r[j]).trim()!==''))dim=v;continue}
     if(/^(LEGENDA|RESUMO|TOTAL\b|SUBTOTAL)/.test(rot)){if(rows.length)break;continue}
     if(disp||dim)continue;
-    const loc=String(r[iL]??'').trim();if(!loc)continue;
+    const loc=String(r[iL]??'').trim();
+    if(!loc){if([...eqI,...efI].some(j=>num(r[j])>0))avisos.push(`Aba "${esc(nomeAba)}", linha ${i+1}: tem quantidades mas está sem Local — <b>não foi importada</b>.`);continue}
+    if((ws['!rows']||[])[i]?.hidden)avisos.push(`Aba "${esc(nomeAba)}", linha ${i+1} (${esc(loc)}) está <b>oculta</b> na planilha e foi importada.`);
+    {const bad=[...eqI,...efI].filter(j=>{const v=r[j];if(v==null||typeof v==='number')return false;const t=String(v).trim();return t!==''&&t!=='-'&&t!=='–'&&!/^-?\d+([.,]\d+)?$/.test(t)});
+      if(bad.length)avisos.push(`Aba "${esc(nomeAba)}", linha ${i+1} (${esc(loc)}): valor que não é número em ${bad.map(j=>esc(H[j])+' = "'+esc(r[j])+'"').join(', ')} — considerei 0.`)}
     const t=iT>=0?String(r[iT]??'').trim().toUpperCase().replace(/^TURNO\s*/,''):turnoAba;if(!t)continue;
     let st=iS>=0?stTxt(r[iS]):null;
     if(!st&&iT<0){const addr=c=>ws[XLSX.utils.encode_cell({r:i,c})];for(const c of [iF,iL,iR,iA,0,1]){if(c<0)continue;const sg=sigOf(addr(c));if(sg&&LEG[sg]){st=LEG[sg];break}const rgb=rgbOf(addr(c));st=stCor(rgb);if(st){if(st==='x'&&rgb){const[R,G,B]=rgb,mx=Math.max(R,G,B),mn=Math.min(R,G,B),hh=mx===mn?0:60*(((G-B)/(mx-mn))%6);if(hh>=12&&hh<40)laranja.push(r[iF])}break}}}
